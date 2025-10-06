@@ -41,7 +41,7 @@ export default function App() {
       <MatrixRainLetters />
 
       {/* Landing Content - Overlays the background */}
-      <main className="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+      <main className="absolute top-0 left-0 w-full h-screen flex items-center justify-center">
         {/* Responsive container:
           - Mobile: Flex column with padding, content is centered.
           - Medium screens (md): Switches to a 2-row grid with more padding.
