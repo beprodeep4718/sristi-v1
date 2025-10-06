@@ -1,35 +1,82 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import Loader from "./components/Loader";
+import MatrixRainLetters from "./components/MatrixRainLetters";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  const loaderRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    // Fake loading to simulate data fetching
+    const timer = setTimeout(() => {
+      if (loaderRef.current) {
+        gsap.to(loaderRef.current, {
+          y: "-100%",
+          duration: 1,
+          ease: "power4.inOut",
+          onComplete: () => setLoading(false),
+          // Using autoAlpha is better for performance and accessibility
+          autoAlpha: 0,
+        });
+      }
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="relative w-full h-screen overflow-hidden">
+      {/* Loader */}
+      {loading && (
+        <div
+          ref={loaderRef}
+          className="bg-black fixed top-0 left-0 w-full h-full z-50 flex items-center justify-center"
+        >
+          <Loader />
+        </div>
+      )}
 
-export default App
+      {/* Background Component */}
+      <MatrixRainLetters />
+
+      {/* Landing Content - Overlays the background */}
+      <main className="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+        {/* Responsive container:
+          - Mobile: Flex column with padding, content is centered.
+          - Medium screens (md): Switches to a 2-row grid with more padding.
+          - Large screens (lg): Increases padding further.
+        */}
+        <div className="flex flex-col justify-around md:justify-normal h-full w-full max-w-6xl px-6 py-8 md:grid md:grid-rows-2 md:px-10 lg:px-20">
+          {/* Top Section: Title and College Name */}
+          <div className="flex flex-col justify-center items-center text-center md:items-start md:text-left">
+            {/* Responsive Typography:
+              - Mobile: text-6xl
+              - Medium: text-7xl
+              - Large: text-8xl
+            */}
+            <h1 className="text-green-500 text-6xl md:text-7xl lg:text-8xl font-bold uppercase font-[sourcecode]">
+              Sristi
+              <span className="text-white text-3xl md:text-4xl">2k25</span>
+            </h1>
+            <p className="text-white text-sm md:text-lg font-bold uppercase font-[sharetechmono] tracking-wider mt-2">
+              Jalpaiguri Government Engineering College
+            </p>
+          </div>
+
+          {/* Bottom Section: "Coming Soon" */}
+          <div className="flex justify-center items-center md:justify-end">
+            {/*
+              Responsive Typography & Alignment:
+              - Mobile: text-4xl, centered
+              - Medium: text-5xl, right-aligned
+            */}
+            <h1 className="text-green-500 text-4xl text-center md:text-5xl md:text-right font-bold uppercase font-[orbitron] tracking-wider">
+              Coming <span className="block text-white">Soon</span>
+            </h1>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
