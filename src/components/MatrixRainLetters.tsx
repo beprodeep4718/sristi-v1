@@ -1,18 +1,22 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 
 const MatrixRainLetters = () => {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
+    
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     let columns = Math.floor(width / 20); // Number of columns based on character width
     const characters = "アァイィウヴエェオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     const charArray = characters.split("");
-    let drops = [];
+    let drops: number[] = [];
 
     // Initialize drops
     for (let i = 0; i < columns; i++) {
@@ -27,7 +31,7 @@ const MatrixRainLetters = () => {
       ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = "#2c6e34"; // Green color for characters
+    ctx.fillStyle = "#2c6e34"; // Green color for characters
 
       // Draw the characters
       ctx.font = "18px monospace";
@@ -61,6 +65,8 @@ const MatrixRainLetters = () => {
 
     // Update canvas dimensions on window resize
     const handleResize = () => {
+      if (!canvas) return;
+      
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       columns = Math.floor(width / 20);
