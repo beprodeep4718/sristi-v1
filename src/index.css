@@ -12,3 +12,7 @@
     font-family: sharetechmono;
     src: url(/fonts/ShareTechMono-Regular.ttf);
 }
+@font-face {
+    font-family: matrix;
+    src: url(/fonts/matrix.ttf);
+}

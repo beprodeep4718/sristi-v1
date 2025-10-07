@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Loader from "./components/Loader";
 import MatrixRainLetters from "./components/MatrixRainLetters";
+import Navbar from "./components/Navbar";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -39,7 +40,7 @@ export default function App() {
 
       {/* Background Component */}
       <MatrixRainLetters />
-
+      <Navbar />
       {/* Landing Content - Overlays the background */}
       <main className="absolute top-0 left-0 w-full h-screen flex items-center justify-center">
         {/* Responsive container:
@@ -55,9 +56,9 @@ export default function App() {
               - Medium: text-7xl
               - Large: text-8xl
             */}
-            <h1 className="text-green-500 text-6xl md:text-7xl lg:text-8xl font-bold uppercase font-[sourcecode]">
+            <h1 className="text-green-500 text-7xl md:text-7xl lg:text-9xl font-bold uppercase font-[matrix] tracking-widest">
               Sristi
-              <span className="text-white text-3xl md:text-4xl">2k25</span>
+              <span className="text-white text-3xl md:text-4xl font-[sharetechmono]">2k25</span>
             </h1>
             <p className="text-white text-sm md:text-lg font-bold uppercase font-[sharetechmono] tracking-wider mt-2">
               Jalpaiguri Government Engineering College
